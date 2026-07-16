@@ -142,7 +142,7 @@ func (d *decoder) nameValue(p *parser.Parser) (parser.Phrase, parser.PhraseFunc)
 	}, d.nameValue
 }
 
-//Errors
+// Errors
 var (
 	ErrUnexpectedError = errors.New("unexpected error parsing INI file")
 	ErrInvalidName     = errors.New("invalid name")
