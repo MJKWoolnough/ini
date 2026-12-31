@@ -1,4 +1,4 @@
-package ini // import "vimagination.zapto.org/ini"
+package ini
 
 import (
 	"errors"
@@ -13,25 +13,23 @@ type decoder struct {
 	options
 }
 
-func Decode(r io.Reader, v interface{}, options ...Option) error {
+func Decode(r io.Reader, v any, options ...Option) error {
 	return decode(parser.NewReaderTokeniser(r), v, options...)
 }
 
-func DecodeString(s string, v interface{}, options ...Option) error {
+func DecodeString(s string, v any, options ...Option) error {
 	return decode(parser.NewStringTokeniser(s), v, options...)
 }
 
-func DecoderBytes(b []byte, v interface{}, options ...Option) error {
+func DecoderBytes(b []byte, v any, options ...Option) error {
 	return decode(parser.NewByteTokeniser(b), v, options...)
 }
 
-func decode(t parser.Tokeniser, v interface{}, os ...Option) error {
+func decode(t parser.Tokeniser, v any, os ...Option) error {
 	d := decoder{
-		Parser: parser.New(t),
-		options: options{
-			NameValueDelim:  '=',
-			SubSectionDelim: '/',
-		},
+		Parser:          parser.New(t),
+		NameValueDelim:  '=',
+		SubSectionDelim: '/',
 	}
 
 	for _, o := range os {
@@ -64,7 +62,7 @@ func decode(t parser.Tokeniser, v interface{}, os ...Option) error {
 			}
 			h = newMapMapString(rv)
 		}
-	case reflect.Ptr:
+	case reflect.Pointer:
 		if rv.Elem().Kind() != reflect.Struct {
 			return ErrInvalidType
 		}
